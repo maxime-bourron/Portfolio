@@ -15,11 +15,11 @@ Portfolio personnel réalisé dans le cadre du BTS SIO option SLAM. Il présente
 - **Accueil** : présentation, informations et aperçu des projets
 - **Formations** : frise chronologique et page de détail avec le tableau des compétences du BTS SIO
 - **Expériences** : stages BTS SIO et autres expériences, avec une page de détail
-- **Projets** : projet mis en avant, grille des projets et page de détail
+- **Projets** : projet mis en avant, grille des projets et page de détail, avec une démo en direct pour certains projets (instance privée, supprimée quand le visiteur part)
 - **Veilles** : thème de veille et articles mensuels
 - **Mentions légales et confidentialité**
 
-Le site intègre aussi l'accessibilité (navigation au clavier, attributs ARIA), le référencement (meta description, canonical, sitemap, robots.txt) et le RGPD (aucun cookie, police hébergée sur le site).
+Le site intègre aussi l'accessibilité (navigation au clavier, attributs ARIA), le référencement (meta description, canonical, sitemap, robots.txt) et le RGPD (aucun cookie de suivi, police hébergée sur le site).
 
 ## Installation en local
 
