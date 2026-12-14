@@ -9,6 +9,8 @@ services:
       APP_SECRET: ${APP_SECRET}
       DATABASE_URL: mysql://portfolio:${MYSQL_PASSWORD}@portfolio-db:3306/portfolio?serverVersion=8.4.7&charset=utf8mb4
       DEFAULT_URI: https://maxime-bourron.bts-sio.fr
+      ORCH_URL: http://demo-orchestrator:8080
+      ORCH_SECRET: ${ORCH_SECRET}
     volumes:
       - /srv/portfolio/documents:/app/public/documents:ro
     depends_on:
