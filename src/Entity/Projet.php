@@ -60,6 +60,10 @@ class Projet
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $urlDemo = null;
 
+    // Nom de l'application dans l'orchestrateur de démos (ex. "gta") ; null = pas de démo
+    #[ORM\Column(length: 16, nullable: true)]
+    private ?string $demoApp = null;
+
     #[ORM\Column(options: ['default' => false])]
     private ?bool $misEnAvant = false;
 
@@ -247,6 +251,18 @@ class Projet
     public function setUrlDemo(?string $urlDemo): static
     {
         $this->urlDemo = $urlDemo;
+
+        return $this;
+    }
+
+    public function getDemoApp(): ?string
+    {
+        return $this->demoApp;
+    }
+
+    public function setDemoApp(?string $demoApp): static
+    {
+        $this->demoApp = $demoApp;
 
         return $this;
     }
