@@ -1,0 +1,34 @@
+{# Panneau de démo en direct : le comportement est dans assets/controllers/demo_controller.js #}
+<section class="projet-section demo" id="demo" data-controller="reveal demo"
+    data-demo-start-url-value="{{ path('app_demo_start', {app: projet.demoApp}) }}"
+    data-demo-heartbeat-url-value="{{ path('app_demo_heartbeat', {app: projet.demoApp}) }}"
+    data-demo-stop-url-value="{{ path('app_demo_stop', {app: projet.demoApp}) }}">
+    <h2>Essayer la démo</h2>
+    <p>Lancez votre propre exemplaire de l'application, avec des données d'exemple : vous pouvez tout ajouter, modifier et supprimer sans rien casser.</p>
+
+    <ul class="demo-infos">
+        <li>Une instance privée, créée pour vous avec sa propre base de données.</li>
+        <li>Elle est fermée automatiquement quand vous quittez la page, ou au bout de 45 minutes.</li>
+        <li>N'y saisissez aucune donnée personnelle réelle.</li>
+    </ul>
+
+    <div class="demo-lanceur" data-demo-target="lanceur">
+        <button type="button" class="bouton bouton-plein" data-demo-target="bouton" data-action="click->demo#lancer">Lancer la démo</button>
+    </div>
+
+    <p class="demo-statut" role="status" data-demo-target="statut"></p>
+
+    <div class="demo-visionneuse" data-demo-target="visionneuse" hidden>
+        <div class="demo-barre">
+            <p class="demo-temps">Temps restant : <strong data-demo-target="compteur">45:00</strong></p>
+            <div class="demo-actions">
+                <a href="#demo" class="bouton bouton-contour bouton-petit" target="_blank" rel="noopener" data-demo-target="lien">Ouvrir dans un onglet</a>
+                <button type="button" class="bouton bouton-contour bouton-petit" data-action="click->demo#terminer">Terminer la démo</button>
+            </div>
+        </div>
+
+        {# La démo est sur un autre sous-domaine : le cadre est isolé du reste du site #}
+        <iframe class="demo-cadre" data-demo-target="cadre" title="Démo en direct : {{ projet.titre }}"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+    </div>
+</section>

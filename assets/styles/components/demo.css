@@ -1,0 +1,88 @@
+/* ==========================================================================
+    Démo
+    Panneau de démo en direct d'un projet : lancement, barre de contrôle et cadre de la démo
+   ========================================================================== */
+
+/* ---------- Informations ---------- */
+.demo-infos {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: var(--text-body);
+}
+
+
+/* ---------- Lancement ---------- */
+.demo-lanceur {
+    display: flex;
+}
+
+.demo button.bouton {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.demo button.bouton:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+/* Réserve la place du message pour que la page ne saute pas quand il apparaît */
+.demo-statut {
+    min-height: 1.5em;
+    margin: 0;
+    font-size: var(--fs-small);
+    color: var(--text-title);
+}
+
+
+/* ---------- Démo affichée ---------- */
+.demo-visionneuse {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* L'attribut hidden doit l'emporter sur display: flex */
+.demo-visionneuse[hidden],
+.demo-lanceur[hidden] {
+    display: none;
+}
+
+.demo-barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.demo-temps {
+    margin: 0;
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+}
+
+.demo-temps strong {
+    color: var(--text-title);
+    font-variant-numeric: tabular-nums;
+}
+
+.demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Fond blanc : les applications de démo n'ont pas toutes un fond défini */
+.demo-cadre {
+    width: 100%;
+    height: clamp(420px, 75vh, 760px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-card);
+    background-color: var(--logo-bg);
+}

@@ -10,6 +10,7 @@ import './styles/components/tags.css';
 import './styles/components/cartes.css';
 import './styles/components/icones.css';
 import './styles/components/reveal.css';
+import './styles/components/demo.css';
 import './styles/pages/accueil.css';
 import './styles/pages/formations.css';
 import './styles/pages/experiences.css';

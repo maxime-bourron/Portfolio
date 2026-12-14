@@ -16,8 +16,11 @@
             <span class="projet-dates">{{ include('projets/_dates.html.twig') }}</span>
         </div>
 
-        {% if projet.urlCode or projet.urlDemo %}
+        {% if projet.urlCode or projet.urlDemo or demoDisponible %}
             <div class="projet-boutons">
+                {% if demoDisponible %}
+                    <a href="#demo" class="bouton bouton-plein">Essayer la démo</a>
+                {% endif %}
                 {% if projet.urlDemo %}
                     <a href="{{ projet.urlDemo }}" class="bouton bouton-plein" target="_blank" rel="noopener">Voir le site</a>
                 {% endif %}
@@ -45,6 +48,10 @@
             {% endfor %}
         </ul>
     </section>
+
+    {% if demoDisponible %}
+        {{ include('projets/_demo.html.twig') }}
+    {% endif %}
 
     <section class="projet-section" data-controller="reveal">
         <h2>Compétences et technologies</h2>
