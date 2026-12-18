@@ -73,7 +73,7 @@
 /* ---------- Grille des projets ---------- */
 .projets-grille {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px;
 }
 
@@ -124,6 +124,61 @@
     gap: 15px;
     margin-top: auto;
     padding-top: 10px;
+}
+
+
+/* ---------- Carte retournable ---------- */
+/* Seulement avec une souris : capture seule, les infos basculent par-dessus au survol */
+@media (hover: hover) {
+    /* L'opacité reste listée pour garder le fondu d'apparition du reveal */
+    .projet-carte {
+        display: grid;
+        perspective: 1000px;
+        transition:
+            opacity 0.6s ease-out,
+            transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+            box-shadow 0.6s ease;
+    }
+
+    .projet-carte:hover,
+    .projet-carte:focus-within {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 16px var(--card-ombre);
+    }
+
+    /* Capture et contenu dans la même case : la carte prend la hauteur du plus grand des deux */
+    .projet-carte-visuel,
+    .projet-carte-contenu {
+        grid-area: 1 / 1;
+    }
+
+    .projet-carte-image {
+        height: 100%;
+        object-position: top;
+        border-bottom: none;
+        transition: scale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .projet-carte:hover .projet-carte-image,
+    .projet-carte:focus-within .projet-carte-image {
+        scale: 1.05;
+    }
+
+    /* position: relative pour que le contenu passe bien au-dessus de la capture */
+    .projet-carte-contenu {
+        position: relative;
+        background-color: var(--card-bg);
+        border-radius: var(--radius-card);
+        transform: rotateX(-90deg);
+        transform-origin: bottom;
+        transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* none plutôt que rotateX(0deg) : le texte reste net */
+    .projet-carte:hover .projet-carte-contenu,
+    .projet-carte:focus-within .projet-carte-contenu {
+        transform: none;
+    }
 }
 
 
