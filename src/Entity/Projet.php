@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Enum\TypeProjet;
 use App\Repository\ProjetRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -69,6 +71,18 @@ class Projet
 
     #[ORM\Column(options: ['default' => false])]
     private ?bool $surAccueil = false;
+
+    /**
+     * @var Collection<int, Competence>
+     */
+    #[ORM\ManyToMany(targetEntity: Competence::class, inversedBy: 'projets')]
+    #[ORM\OrderBy(['code' => 'ASC'])]
+    private Collection $competences;
+
+    public function __construct()
+    {
+        $this->competences = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -287,6 +301,30 @@ class Projet
     public function setSurAccueil(bool $surAccueil): static
     {
         $this->surAccueil = $surAccueil;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Competence>
+     */
+    public function getCompetences(): Collection
+    {
+        return $this->competences;
+    }
+
+    public function addCompetence(Competence $competence): static
+    {
+        if (!$this->competences->contains($competence)) {
+            $this->competences->add($competence);
+        }
+
+        return $this;
+    }
+
+    public function removeCompetence(Competence $competence): static
+    {
+        $this->competences->removeElement($competence);
 
         return $this;
     }
