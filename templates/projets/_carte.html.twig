@@ -6,7 +6,22 @@
 
     <div class="projet-carte-contenu">
         <h3 class="projet-carte-titre">{{ projet.titre }}</h3>
+        <p class="projet-carte-cadre">{{ projet.cadre }}</p>
         <p class="projet-resume">{{ projet.resume }}</p>
+
+        <ul class="projet-carte-realisations">
+            {% for realisation in projet.realisations|split("\n")|filter(r => r|trim)|slice(0, 3) %}
+                <li>{{ realisation|trim }}</li>
+            {% endfor %}
+        </ul>
+
+        {% if projet.competences is not empty %}
+            <ul class="liste-tags">
+                {% for competence in projet.competences %}
+                    <li class="tag tag-competence">{{ competence.code }}<span class="tag-bulle">{{ competence.libelle }}</span></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
 
         <ul class="liste-tags">
             {% for techno in projet.technos|split(',') %}

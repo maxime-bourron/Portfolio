@@ -126,6 +126,32 @@
     padding-top: 10px;
 }
 
+.projet-carte-cadre {
+    margin-top: -6px;
+    font-size: var(--fs-meta);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.projet-carte-realisations {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding-left: 18px;
+    list-style: disc;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: var(--text-body);
+}
+
+/* Une seule ligne par réalisation, coupée par « … » si elle est trop longue */
+.projet-carte-realisations li {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 
 /* ---------- Carte retournable ---------- */
 /* Seulement avec une souris : capture seule, les infos basculent par-dessus au survol */
@@ -133,6 +159,7 @@
     /* L'opacité reste listée pour garder le fondu d'apparition du reveal */
     .projet-carte {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         perspective: 1000px;
         transition:
             opacity 0.6s ease-out,

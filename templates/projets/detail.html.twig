@@ -56,6 +56,15 @@
     <section class="projet-section" data-controller="reveal">
         <h2>Compétences et technologies</h2>
 
+        {% if projet.competences is not empty %}
+            <h3>Compétences BTS SIO</h3>
+            <ul class="liste-tags">
+                {% for competence in projet.competences %}
+                    <li class="tag tag-competence">{{ competence.code }} · {{ competence.libelle }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
         <h3>Technologies</h3>
         <ul class="liste-tags">
             {% for techno in projet.technos|split(',') %}
