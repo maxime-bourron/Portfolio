@@ -1,0 +1,88 @@
+/* ==========================================================================
+    Erreur
+    Page 404 avec visage animé
+   ========================================================================== */
+
+/* ---------- Page ---------- */
+.erreur {
+    gap: 30px;
+    text-align: center;
+}
+
+.erreur-texte {
+    color: var(--text-body);
+}
+
+
+/* ---------- Visage ---------- */
+/* Largeur limitée à l'écran pour ne pas déborder sur mobile */
+.erreur-visage {
+    width: min(260px, 60vw);
+    color: var(--text-title);
+}
+
+.erreur-yeux {
+    animation: erreur-yeux 1s 0.3s forwards;
+}
+
+.erreur-nez {
+    animation: erreur-nez 1s 0.3s forwards;
+}
+
+.erreur-bouche-gauche {
+    animation: erreur-bouche-gauche 1s 0.3s forwards;
+}
+
+.erreur-bouche-droite {
+    animation: erreur-bouche-droite 1s 0.3s forwards;
+}
+
+/* Clignement et regard en boucle, une fois le visage en place */
+.erreur-paupiere {
+    animation: erreur-paupiere 4s 1.3s infinite;
+}
+
+.erreur-pupille {
+    animation: erreur-pupille 4s 1.3s infinite;
+}
+
+
+/* ---------- Animations ---------- */
+@keyframes erreur-yeux {
+    from { transform: translateY(112.5px); }
+    to   { transform: translateY(15px); }
+}
+
+@keyframes erreur-nez {
+    from { transform: translate(0, 0); }
+    to   { transform: translate(0, 22.5px); }
+}
+
+@keyframes erreur-bouche-gauche {
+    from, 50% { stroke-dashoffset: -102; }
+    to        { stroke-dashoffset: 0; }
+}
+
+@keyframes erreur-bouche-droite {
+    from, 50% { stroke-dashoffset: 102; }
+    to        { stroke-dashoffset: 0; }
+}
+
+@keyframes erreur-paupiere {
+    0%, 40%, 45%, 100% { transform: translateY(0); }
+    42.5%              { transform: translateY(17.5px); }
+}
+
+@keyframes erreur-pupille {
+    0%, 37.5%, 40%, 45%, 87.5%, 100% {
+        stroke-dashoffset: 0;
+        transform: translate(0, 0);
+    }
+    12.5%, 25%, 62.5%, 75% {
+        transform: translate(-35px, 0);
+    }
+    42.5% {
+        stroke-dashoffset: 35;
+        transform: translate(0, 17.5px);
+    }
+}

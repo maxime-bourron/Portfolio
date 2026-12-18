@@ -17,3 +17,4 @@ import './styles/pages/experiences.css';
 import './styles/pages/projets.css';
 import './styles/pages/veilles.css';
 import './styles/pages/mentions.css';
+import './styles/pages/erreur.css';
